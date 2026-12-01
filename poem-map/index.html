@@ -1052,9 +1052,9 @@ window.QR_TARGET = "https://xuziyue2009.github.io/poem-map/";
   style.textContent = '@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}';
   document.head.appendChild(style);
 
-  // ---------- 二维码（扫码看动效版，放在南海诸岛左侧） ----------
-  (function () {
-    if (!window.QR_SRC) return;
+  // 二维码只在导出图片时叠加（网页版不显示）
+  window.__makeQrBlock = function (NS) {
+    if (!window.QR_SRC) return null;
     const qx = 686, qy = 958, qw = 130, qh = 130;
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('id', 'qrBlock');
@@ -1072,8 +1072,8 @@ window.QR_TARGET = "https://xuziyue2009.github.io/poem-map/";
     img.setAttribute('href', window.QR_SRC);
     img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     g.appendChild(img);
-    document.getElementById('map').appendChild(g);
-  })();
+    return g;
+  };
 
   // 打印时自动展开折叠板块
   window.addEventListener('beforeprint', function () {
