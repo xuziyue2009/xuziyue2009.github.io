@@ -1052,36 +1052,26 @@ window.QR_TARGET = "https://xuziyue2009.github.io/poem-map/";
   style.textContent = '@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}';
   document.head.appendChild(style);
 
-  // ---------- 二维码（扫码看动效版） ----------
+  // ---------- 二维码（扫码看动效版，放在南海诸岛左侧） ----------
   (function () {
     if (!window.QR_SRC) return;
-    const qx = 826, qy = 736, qw = 134, qh = 152;
+    const qx = 686, qy = 958, qw = 130, qh = 130;
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('id', 'qrBlock');
     const bg = document.createElementNS(NS, 'rect');
     bg.setAttribute('x', qx); bg.setAttribute('y', qy);
     bg.setAttribute('width', qw); bg.setAttribute('height', qh);
-    bg.setAttribute('rx', 9);
+    bg.setAttribute('rx', 8);
     bg.setAttribute('fill', '#fbf7ee');
     bg.setAttribute('stroke', '#c6b594');
     bg.setAttribute('stroke-width', '1');
     g.appendChild(bg);
     const img = document.createElementNS(NS, 'image');
-    img.setAttribute('x', qx + 10); img.setAttribute('y', qy + 9);
-    img.setAttribute('width', 114); img.setAttribute('height', 114);
+    img.setAttribute('x', qx + 8); img.setAttribute('y', qy + 8);
+    img.setAttribute('width', qw - 16); img.setAttribute('height', qh - 16);
     img.setAttribute('href', window.QR_SRC);
     img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     g.appendChild(img);
-    const label = document.createElementNS(NS, 'text');
-    label.setAttribute('x', qx + qw / 2);
-    label.setAttribute('y', qy + 139);
-    label.setAttribute('text-anchor', 'middle');
-    label.setAttribute('font-size', '10.5');
-    label.setAttribute('fill', '#7d6f58');
-    label.setAttribute('font-family', '"PingFang SC","Microsoft YaHei",sans-serif');
-    label.setAttribute('letter-spacing', '.04em');
-    label.textContent = '扫码看动效版';
-    g.appendChild(label);
     document.getElementById('map').appendChild(g);
   })();
 
